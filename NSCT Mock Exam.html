@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSCT Exam Prep — Crash Course & Mock</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--surface:#0d1017;--surface2:#131620;--surface3:#191d28;
+  --border:#1c2030;--border2:#232840;
+  --text:#dde2f5;--muted:#5a6080;--dim:#3a4060;
+  --ac1:#7c6aff;--ac2:#ff4f72;--ac3:#18d9a0;--ac4:#fbbf24;
+  --ac5:#a78bfa;--ac6:#22d3ee;--ac7:#f97316;--ac8:#ec4899;--ac9:#38bdf8;--ac10:#84cc16;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+
+/* ── SCREENS ── */
+.scr{display:none!important}
+.scr.on{display:flex!important}
+
+/* ════════════════════════ SPLASH ════════════════════════ */
+#home{flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;
+  background:radial-gradient(ellipse 80% 60% at 50% 10%,rgba(124,106,255,0.15),transparent 70%)}
+.hd-tag{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  color:var(--ac2);border:1px solid rgba(255,79,114,0.35);background:rgba(255,79,114,0.1);
+  padding:6px 18px;border-radius:100px;margin-bottom:22px;display:inline-block;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,79,114,0.4); } 70% { box-shadow: 0 0 0 10px rgba(255,79,114,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,114,0); } }
+
+.hd-title{font-size:clamp(32px,6vw,52px);font-weight:800;text-align:center;line-height:1.15;margin-bottom:14px}
+.hd-title .hi{background:linear-gradient(135deg,var(--ac1),var(--ac6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hd-sub{color:var(--muted);text-align:center;max-width:550px;margin:0 auto 32px;font-size:15px;font-weight:400}
+
+.btn-group { display: flex; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center;}
+.btn-go{
+  background:linear-gradient(135deg,var(--ac1),var(--ac5));
+  color:#fff;border:none;cursor:pointer;padding:16px 40px;border-radius:12px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;
+  box-shadow:0 4px 30px rgba(124,106,255,0.4);transition:all 0.2s;
+}
+.btn-go:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(124,106,255,0.5)}
+
+.btn-study{
+  background:var(--surface2); color:var(--text); border:1px solid var(--border);
+  cursor:pointer;padding:16px 40px;border-radius:12px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;
+  transition:all 0.2s;
+}
+.btn-study:hover{border-color:var(--ac3); background:rgba(24,217,160,0.1); color:var(--ac3)}
+
+/* ════════════════════════ CHEAT SHEET ════════════════════════ */
+#study{flex-direction:column; padding: 40px 20px; max-width: 800px; margin: 0 auto; min-height: 100vh;}
+.study-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px;}
+.study-title { font-size: 24px; font-weight: 800; }
+.btn-back { background:transparent; border:1px solid var(--border); color:var(--text); padding:8px 16px; border-radius:8px; cursor:pointer; font-weight:600; }
+.btn-back:hover { background:var(--surface2); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ac1); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.card-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.card-dot { width: 12px; height: 12px; border-radius: 50%; }
+.card-text { font-size: 14.5px; color: #b0b8d8; line-height: 1.6; }
+.card-text strong { color: #fff; }
+
+/* ════════════════════════ QUIZ ════════════════════════ */
+#quiz{flex-direction:column;min-height:100vh}
+.qhdr{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:12px 28px;display:flex;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:100;flex-wrap:wrap
+}
+.qhdr-brand{font-weight:800;font-size:14px;color:var(--text);flex-shrink:0}
+.qhdr-brand em{color:var(--ac1);font-style:normal}
+.qhdr-prog{flex:1;min-width:180px}
+.prog-bar{height:4px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--ac1),var(--ac3));transition:width 0.5s ease}
+.prog-lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted)}
+.qhdr-score{display:flex;gap:10px;flex-shrink:0}
+.sc-chip{
+  padding:5px 12px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  display:flex;align-items:center;gap:5px;
+}
+.sc-c{background:rgba(24,217,160,0.12);border:1px solid rgba(24,217,160,0.3);color:var(--ac3)}
+.sc-w{background:rgba(255,79,114,0.12);border:1px solid rgba(255,79,114,0.3);color:var(--ac2)}
+
+/* subject banner */
+.subj-banner{
+  padding:10px 28px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);font-size:13px;font-weight:600;
+}
+.subj-bar{width:3px;height:22px;border-radius:3px;flex-shrink:0}
+
+/* question body */
+.qbody{flex:1;max-width:800px;width:100%;margin:0 auto;padding:36px 28px}
+.q-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.q-text{font-size:17px;font-weight:700;line-height:1.6;margin-bottom:8px;color:var(--text)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.opt{
+  border:1.5px solid var(--border2);background:var(--surface);border-radius:13px;
+  padding:0;cursor:pointer;display:flex;align-items:stretch;overflow:hidden;
+  transition:border-color 0.15s,background 0.15s; user-select:none;
+}
+.opt:hover:not(.frozen){border-color:var(--ac1);background:rgba(124,106,255,0.07)}
+.opt.chosen{border-color:var(--ac1);background:rgba(124,106,255,0.1)}
+.opt.chosen .opt-letter{background:var(--ac1);color:#fff;border-color:var(--ac1)}
+.opt.hit-correct{border-color:var(--ac3)!important;background:rgba(24,217,160,0.08)!important}
+.opt.hit-correct .opt-letter{background:var(--ac3)!important;color:#000!important}
+.opt.hit-wrong{border-color:var(--ac2)!important;background:rgba(255,79,114,0.08)!important}
+.opt.hit-wrong .opt-letter{background:var(--ac2)!important;color:#fff!important}
+.opt.reveal-correct{border-color:var(--ac3)!important;background:rgba(24,217,160,0.05)!important}
+.opt.frozen{cursor:default}
+.opt-letter{
+  width:44px;min-width:44px;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
+  color:var(--muted);border-right:1px solid var(--border2);transition:all 0.15s; flex-shrink:0;
+}
+.opt-body{padding:14px 16px;font-size:14px;line-height:1.5;flex:1}
+
+.action-bar{display:flex;gap:12px;margin-bottom:28px}
+.btn-submit{
+  flex:1;padding:14px;border-radius:11px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;
+  background:var(--ac1);color:#fff;transition:all 0.2s;
+  box-shadow:0 2px 20px rgba(124,106,255,0.35)
+}
+.btn-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 25px rgba(124,106,255,0.5)}
+.btn-submit:disabled{opacity:0.4;cursor:default;transform:none;box-shadow:none}
+.btn-next2{
+  flex:1;padding:14px;border-radius:11px;border:2px solid var(--border2);cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;
+  background:transparent;color:var(--text);transition:all 0.2s;display:none;
+}
+.btn-next2:hover{border-color:var(--ac1);background:rgba(124,106,255,0.08)}
+
+.result-strip{
+  padding:14px 18px;border-radius:12px;margin-bottom:20px;
+  display:none;font-size:14px;font-weight:600; align-items:center;gap:10px;
+}
+.result-strip.show{display:flex}
+.result-strip.ok{background:rgba(24,217,160,0.1);border:1px solid rgba(24,217,160,0.3);color:var(--ac3)}
+.result-strip.no{background:rgba(255,79,114,0.1);border:1px solid rgba(255,79,114,0.3);color:var(--ac2)}
+
+.expl-box{
+  background:var(--surface2);border:1px solid var(--border2);border-left:3px solid var(--ac1);
+  border-radius:12px;padding:18px 20px;font-size:13.5px;color:#b0b8d8;line-height:1.7;
+  display:none;margin-bottom:20px;
+}
+.expl-box.show{display:block}
+.expl-head{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ac1);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.expl-body strong{color:var(--text)}
+
+/* ════════════════════════ RESULTS ════════════════════════ */
+#results{flex-direction:column;align-items:center;min-height:100vh;padding:60px 20px;}
+.res-score-ring{
+  width:140px;height:140px;border-radius:50%;border:3px solid;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.res-pct{font-size:32px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.res-grade{font-size:30px;font-weight:800;margin-bottom:6px;text-align:center}
+.res-msg{color:var(--muted);text-align:center;max-width:440px;margin-bottom:32px;font-size:14px}
+.res-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:560px;width:100%;margin-bottom:36px}
+.res-tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.res-tile .n{font-size:28px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.res-tile .l{font-size:11px;color:var(--muted);margin-top:3px}
+</style>
+</head>
+<body>
+
+<!-- ════════════ SPLASH ════════════ -->
+<div id="home" class="scr on">
+  <div class="hd-tag">🚨 EXAM IS TOMORROW 🚨</div>
+  <h1 class="hd-title">NSCT <span class="hi">Survival</span> Guide</h1>
+  <p class="hd-sub">Zero prior knowledge required. Read the 10-minute cheat sheet, then take the 30-question logic exam to build your intuition before tomorrow.</p>
+
+  <div class="btn-group">
+    <button class="btn-study" onclick="showScr('study')">📖 Read Cheat Sheet First</button>
+    <button class="btn-go" onclick="startQuiz()">🎯 Start 30-Q Mock Exam</button>
+  </div>
+</div>
+
+<!-- ════════════ CHEAT SHEET ════════════ -->
+<div id="study" class="scr">
+  <div class="study-hdr">
+    <div class="study-title">🧠 10-Minute Concept Cheat Sheet</div>
+    <button class="btn-back" onclick="showScr('home')">← Back to Menu</button>
+  </div>
+  
+  <div id="cardsWrap">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ════════════ QUIZ ════════════ -->
+<div id="quiz" class="scr">
+  <div class="qhdr">
+    <div class="qhdr-brand"><em>NSCT</em> Mock Exam</div>
+    <div class="qhdr-prog">
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="prog-lbl" id="progLbl">Q1 / 30</div>
+    </div>
+    <div class="qhdr-score">
+      <div class="sc-chip sc-c">✓ <span id="scC">0</span></div>
+      <div class="sc-chip sc-w">✗ <span id="scW">0</span></div>
+    </div>
+  </div>
+
+  <div class="subj-banner" id="subjBanner">
+    <div class="subj-bar" id="subjBar"></div>
+    <span id="subjName"></span>
+  </div>
+
+  <div class="qbody">
+    <div class="q-label" id="qLabel">QUESTION 1 OF 30</div>
+    <div class="q-text" id="qText"></div>
+    <div class="opts" id="optsWrap"></div>
+
+    <div class="action-bar">
+      <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()" disabled>Select an answer</button>
+      <button class="btn-next2" id="btnNext" onclick="nextQ()">Next →</button>
+    </div>
+
+    <div class="result-strip" id="resultStrip">
+      <span class="rs-icon" id="rsIcon"></span>
+      <span id="rsText"></span>
+    </div>
+    <div class="expl-box" id="explBox">
+      <div class="expl-head">💡 Layman's Explanation</div>
+      <div class="expl-body" id="explBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RESULTS ════════════ -->
+<div id="results" class="scr">
+  <div class="res-score-ring" id="resRing">
+    <div class="res-pct" id="resPct">0%</div>
+  </div>
+  <div class="res-grade" id="resGrade"></div>
+  <div class="res-msg" id="resMsg"></div>
+
+  <div class="res-tiles">
+    <div class="res-tile"><div class="n" id="rC" style="color:#18d9a0">0</div><div class="l">Correct Answers</div></div>
+    <div class="res-tile"><div class="n" id="rW" style="color:#ff4f72">0</div><div class="l">Wrong Answers</div></div>
+  </div>
+
+  <button class="btn-go" onclick="showScr('home')" style="margin-top: 30px;">🏠 Back to Main Menu</button>
+</div>
+
+<script>
+// --- CHEAT SHEET DATA ---
+const CHEATS = [
+  { s: "Problem Solving", c: "#7c6aff", t: "Think of it as: Breaking things into pieces", text: "If you have a massive, scary problem, you break it into tiny, manageable steps. <strong>Algorithms</strong> are just step-by-step instructions. <strong>Debugging</strong> is finding the step where things went wrong." },
+  { s: "Programming", c: "#18d9a0", t: "Think of it as: Writing a recipe", text: "<strong>Variables</strong> are bowls holding ingredients. <strong>Functions</strong> are reusable steps (like 'Chop Onions'). <strong>If/Else</strong> statements are decisions ('If allergic to nuts, use seeds'). <strong>Loops</strong> are repeating a step until done." },
+  { s: "Web Dev", c: "#22d3ee", t: "Think of it as: Building a house", text: "<strong>HTML</strong> is the bricks and structure (the skeleton). <strong>CSS</strong> is the paint, interior design, and layout (the look). <strong>JavaScript</strong> is the electricity and plumbing (makes the house interactive and functional)." },
+  { s: "AI / ML", c: "#f97316", t: "Think of it as: Teaching a toddler", text: "Instead of giving strict rules, you give examples. <strong>Supervised Learning</strong>: Showing 100 labeled flashcards of cats until the computer learns what a cat is. <strong>Neural Networks</strong> are computer brains modeled after human brains." },
+  { s: "Databases", c: "#ec4899", t: "Think of it as: Giant digital filing cabinets", text: "A <strong>Table</strong> is a single spreadsheet. A <strong>Primary Key</strong> is a unique ID (like your CNIC) so you never confuse two similar rows. <strong>SQL</strong> is the language you speak to the filing clerk to get exactly what you need." },
+  { s: "DSA", c: "#fbbf24", t: "Think of it as: How you organize your room", text: "<strong>Data Structures</strong> dictate how fast you find things. A <strong>Stack</strong> is like a stack of plates (Last In, First Out). A <strong>Queue</strong> is like a line at a ticket counter (First In, First Out). A <strong>Tree</strong> organizes data hierarchically, like family trees." },
+  { s: "Networks", c: "#ff4f72", t: "Think of it as: The internet's postal service", text: "An <strong>IP Address</strong> is your home's mailing address. A <strong>Router</strong> is the mail sorting facility. <strong>DNS</strong> is the internet's phonebook, translating a name like 'google.com' into the numbered IP address." },
+  { s: "OS", c: "#38bdf8", t: "Think of it as: The restaurant manager", text: "The <strong>Operating System</strong> (Windows, Android) is the invisible manager. You are the customer, the apps are the waiters, and the CPU/RAM is the kitchen. The OS ensures apps don't fight over memory and everything cooks on time." },
+  { s: "Software Eng", c: "#a78bfa", t: "Think of it as: The construction process", text: "Planning, building, testing, and maintaining software so it doesn't collapse. <strong>Agile</strong> means building a small part, showing the client, and adjusting quickly. <strong>Bugs</strong> are flaws, and <strong>Testing</strong> ensures it works before users see it." },
+  { s: "Cyber Security", c: "#84cc16", t: "Think of it as: Digital locks and guards", text: "<strong>Phishing</strong> is a fake delivery guy tricking you into opening your door. <strong>Encryption</strong> is writing a message in a secret code so spies can't read it. <strong>Firewalls</strong> are the bouncers at a club, blocking bad traffic." }
+];
+
+// --- 30 EXAM-FOCUSED MCQs (3 per subject) ---
+const QS = [
+  // Problem Solving
+  { s: "Problem Solving", q: "What is an 'Algorithm' in simple terms?", o: ["A mathematical equation impossible to solve", "A step-by-step set of instructions to solve a specific problem", "A type of computer hardware", "A bug in the system"], a: 1, e: "Just like a recipe tells you step-by-step how to bake a cake, an algorithm tells the computer step-by-step how to solve a problem." },
+  { s: "Problem Solving", q: "If you are 'Debugging' a program, what are you doing?", o: ["Making the program run faster", "Removing physical bugs from the motherboard", "Identifying and fixing logical or spelling errors in the code", "Adding new features to the app"], a: 2, e: "Bugs are mistakes in the code. Debugging is the detective work of finding exactly which line of code caused the crash and fixing it." },
+  { s: "Problem Solving", q: "In logic, an 'AND' condition means:", o: ["BOTH conditions must be true for the result to be true", "ONLY ONE condition needs to be true", "NEITHER condition can be true", "It reverses the result"], a: 0, e: "Think of a login screen. You need the correct username AND the correct password. If either one is wrong, you don't get in." },
+
+  // Programming
+  { s: "Programming", q: "What is the main purpose of a 'Variable' in code?", o: ["To permanently delete data", "To store a piece of data (like a number or name) so it can be used or changed later", "To connect to the internet", "To display colors on the screen"], a: 1, e: "A variable is just a labeled box. You can put the number 5 in a box labeled 'Score'. Later, if you score a point, you change the box's contents to 6." },
+  { s: "Programming", q: "What does a 'Loop' do?", o: ["It creates a circle on the screen", "It stops the program completely", "It repeats a block of code multiple times automatically", "It translates code into English"], a: 2, e: "Instead of writing 'Print Hello' 100 times, you write a Loop that says 'Repeat this 100 times: Print Hello'. It saves immense time and space." },
+  { s: "Programming", q: "What is a 'Syntax Error'?", o: ["When the computer runs out of battery", "When you spell a command wrong or forget a punctuation mark, causing the code to break", "When the logic is wrong but the code runs", "When the internet disconnects"], a: 1, e: "Computers are strictly literal. If you write 'Prnt' instead of 'Print', or forget a closing bracket, the computer throws a Syntax Error because it doesn't understand the grammar." },
+
+  // Web Dev
+  { s: "Web Dev", q: "If you want to change the text color and font size of a website, which technology do you use?", o: ["HTML", "JavaScript", "SQL", "CSS"], a: 3, e: "HTML is the skeleton (the actual text). CSS (Cascading Style Sheets) is the paint and clothing (color, size, layout). JavaScript is the muscle (interactivity)." },
+  { s: "Web Dev", q: "What does an HTML <a> tag do?", o: ["Adds an audio file", "Creates a clickable hyperlink to another web page", "Animates an image", "Aligns text to the center"], a: 1, e: "The 'a' stands for Anchor. It is the fundamental tag that makes the web 'a web'—allowing you to click a link and travel to another page." },
+  { s: "Web Dev", q: "Where does 'Frontend' code run?", o: ["On the database server", "Inside the user's web browser (like Chrome or Safari)", "Inside the Wi-Fi router", "Only in the cloud"], a: 1, e: "Frontend is what the user sees and interacts with directly on their device. Backend is the server and database running far away in a data center." },
+
+  // AI / ML
+  { s: "AI / ML", q: "What is 'Supervised Learning'?", o: ["Letting the AI figure things out completely on its own", "Training an AI using data that already has the correct answers (labels) attached", "Using robots to supervise humans", "Programming strict IF/THEN rules"], a: 1, e: "You supervise the AI by giving it the answers during training. E.g., You show it 100 pictures of cats labeled 'CAT', so it learns the pattern." },
+  { s: "AI / ML", q: "What is the term for an AI system inspired by the structure of the human brain?", o: ["Decision Tree", "Neural Network", "Blockchain", "Binary Search"], a: 1, e: "Neural Networks are made of artificial 'neurons' connected in layers. They are the driving force behind modern AI like ChatGPT and image generators." },
+  { s: "AI / ML", q: "If an AI resume-screener only hires men, what is the most likely cause?", o: ["The computer is broken", "The AI was infected by a virus", "Bias in the training data (it was trained on historical data where mostly men were hired)", "The AI became self-aware"], a: 2, e: "AI only knows what you teach it. If you feed it biased historical data, it will learn and repeat that bias. This is a massive topic in AI ethics." },
+
+  // Databases
+  { s: "Databases", q: "What is the purpose of a 'Primary Key' in a database table?", o: ["To encrypt the data", "To uniquely identify every single row so no two records are confused", "To allow users to log in", "To delete old data automatically"], a: 1, e: "Think of a Primary Key like your Student ID or CNIC. Two students might be named 'Ali Khan', but their Student IDs will always be different, preventing mix-ups." },
+  { s: "Databases", q: "Which language is globally used to communicate with Relational Databases?", o: ["HTML", "Python", "SQL", "C++"], a: 2, e: "SQL (Structured Query Language) is the standard way to ask a database to INSERT new data, SELECT specific data, UPDATE records, or DELETE them." },
+  { s: "Databases", q: "If a table contains rows and columns, it is most likely a:", o: ["Relational Database", "NoSQL Database", "Graph Database", "Network Database"], a: 0, e: "Relational databases (like MySQL) organize data into strict tables of rows and columns, exactly like Excel spreadsheets. NoSQL databases use flexible documents instead." },
+
+  // DSA
+  { s: "DSA", q: "Which Data Structure uses a 'Last In, First Out' (LIFO) method?", o: ["Queue", "Array", "Stack", "Tree"], a: 2, e: "A Stack is exactly like a stack of cafeteria plates. The last plate placed on top is the first plate someone picks up to use." },
+  { s: "DSA", q: "Which Data Structure uses a 'First In, First Out' (FIFO) method?", o: ["Stack", "Hash Table", "Queue", "Graph"], a: 2, e: "A Queue is like a line of people waiting to buy movie tickets. The first person to join the line is the first person served." },
+  { s: "DSA", q: "Why do programmers use 'Binary Search' instead of checking every single item one by one?", o: ["It looks cooler", "It eliminates half of the remaining options with every step, making it incredibly fast", "It uses less electricity", "It translates text to binary code"], a: 1, e: "Like finding a word in a dictionary: you don't read from page 1. You open to the middle. If your word is alphabetically earlier, you tear the book in half and only search the left side. That is Binary Search." },
+
+  // Networks
+  { s: "Networks", q: "What is an IP Address?", o: ["A password for Wi-Fi", "A unique numerical label assigned to every device connected to a network, acting like a postal address", "A physical cable", "A type of computer monitor"], a: 1, e: "To send a letter, you need a home address. To send data across the internet, computers need IP Addresses so the data knows exactly where to go." },
+  { s: "Networks", q: "What is the role of DNS (Domain Name System)?", o: ["It blocks hackers", "It translates human-readable domain names (like google.com) into machine-readable IP addresses (like 142.250.190.46)", "It creates websites", "It provides the Wi-Fi signal"], a: 1, e: "Humans can't remember millions of number sequences (IP addresses). DNS acts as the internet's phonebook, linking the easy name to the actual number." },
+  { s: "Networks", q: "What does 'HTTP' do?", o: ["It makes the computer run faster", "It is the protocol used to transfer web pages from a server to your browser", "It deletes viruses", "It plays videos"], a: 1, e: "HyperText Transfer Protocol (HTTP) is the set of rules that allows your browser to ask a server for a website, and the server to send the HTML back." },
+
+  // OS
+  { s: "OS", q: "What is the primary job of an Operating System (like Windows or Android)?", o: ["To design graphics", "To act as the manager, bridging the gap between the user, the applications, and the physical hardware", "To browse the internet", "To edit photos"], a: 1, e: "Without an OS, your computer is just dead metal. The OS manages the memory, decides which app gets CPU time, and gives you a visual interface." },
+  { s: "OS", q: "What happens if a computer runs out of physical RAM?", o: ["It explodes", "It stops working forever", "The OS uses a portion of the hard drive as 'Virtual Memory', which keeps things running but slows the computer down", "It deletes your files to make room"], a: 2, e: "Virtual memory is a clever trick. The OS moves inactive apps from the fast RAM to the slower Hard Drive temporarily, making room for whatever you are doing right now." },
+  { s: "OS", q: "What is the 'Kernel'?", o: ["A type of CPU", "The core, invisible heart of the Operating System that has complete control over everything in the system", "A web browser", "A folder for documents"], a: 1, e: "The kernel is the absolute boss inside the OS. It talks directly to the CPU, memory, and devices. If the kernel crashes, you get the 'Blue Screen of Death'." },
+
+  // Software Eng
+  { s: "Software Eng", q: "In the Software Development Life Cycle (SDLC), what is 'Agile'?", o: ["A method where you plan everything perfectly before writing any code", "A flexible method where you build software in small, repeated cycles, getting user feedback constantly", "A software that runs fast", "A tool for fixing hardware"], a: 1, e: "Instead of building the whole app for a year and hoping the client likes it (Waterfall), Agile builds a tiny piece in 2 weeks, shows the client, and adjusts based on feedback." },
+  { s: "Software Eng", q: "What is the purpose of 'Version Control' (like Git)?", o: ["To control the computer volume", "To track every single change made to the code, allowing developers to collaborate and undo mistakes if things break", "To control user access", "To update Windows automatically"], a: 1, e: "Git is like a massive 'Undo' button and a collaborative workspace. If a developer accidentally breaks the app, they can instantly roll back to yesterday's working version." },
+  { s: "Software Eng", q: "What is 'Unit Testing'?", o: ["Testing the hardware unit", "Testing the entire application all at once", "Testing small, individual pieces of code (like a single function) to ensure they work in isolation", "Testing the internet speed"], a: 2, e: "Before you test if the whole car drives (Integration Testing), you test if the spark plug sparks (Unit Testing). It catches basic bugs early." },
+
+  // Cyber Security
+  { s: "Cyber Security", q: "What is a 'Phishing' attack?", o: ["Stealing a laptop physically", "Sending fraudulent emails pretending to be a trusted source (like a bank) to trick you into giving up passwords", "Guessing passwords randomly", "Breaking the Wi-Fi router"], a: 1, e: "Hackers know it's hard to break through technical firewalls, so they target the weakest link: human psychology. They trick YOU into opening the door for them." },
+  { s: "Cyber Security", q: "Why is 'Encryption' important?", o: ["It makes the internet faster", "It scrambles data into unreadable text during transit, so even if a hacker intercepts it, they cannot read it", "It prevents computers from turning off", "It automatically deletes spam"], a: 1, e: "Encryption is like putting a letter inside a locked safe before mailing it. Only the person with the correct key (the intended recipient) can open the safe." },
+  { s: "Cyber Security", q: "What does a 'Firewall' do?", o: ["Puts out literal fires", "Monitors incoming and outgoing network traffic and blocks suspicious data based on security rules", "Creates passwords for you", "Backs up your data"], a: 1, e: "A firewall is the digital bouncer at the club. It checks the ID of every piece of data trying to enter your computer and blocks the known bad guys." }
+];
+
+let qi=0, correct=0, wrong=0, chosen=-1, submitted=false;
+
+// Generate Cheat Sheet Cards
+window.onload = () => {
+  const wrap = document.getElementById('cardsWrap');
+  CHEATS.forEach(c => {
+    wrap.innerHTML += `
+      <div class="card" style="border-left-color: ${c.c}">
+        <div class="card-title">
+          <div class="card-dot" style="background: ${c.c}"></div>
+          ${c.s}: ${c.t}
+        </div>
+        <div class="card-text">${c.text}</div>
+      </div>
+    `;
+  });
+};
+
+function showScr(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function startQuiz(){
+  qi=0; correct=0; wrong=0; chosen=-1; submitted=false;
+  showScr('quiz');
+  renderQ();
+}
+
+function renderQ(){
+  const q = QS[qi];
+  const pct = Math.round((qi/QS.length)*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progLbl').textContent = `Q${qi+1} / ${QS.length}`;
+  document.getElementById('scC').textContent = correct;
+  document.getElementById('scW').textContent = wrong;
+  
+  const subjConf = CHEATS.find(c => c.s === q.s);
+  const color = subjConf ? subjConf.c : '#7c6aff';
+  
+  document.getElementById('subjBar').style.background = color;
+  document.getElementById('subjName').textContent = q.s;
+  document.getElementById('subjName').style.color = color;
+  document.getElementById('qLabel').textContent = `QUESTION ${qi+1} OF ${QS.length}`;
+  document.getElementById('qText').innerHTML = q.q;
+  
+  const wrap = document.getElementById('optsWrap');
+  wrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((opt,i) => {
+    const d = document.createElement('div');
+    d.className = 'opt';
+    d.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-body">${opt}</div>`;
+    d.onclick = () => pickOpt(i);
+    wrap.appendChild(d);
+  });
+  
+  chosen = -1; submitted = false;
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnSubmit').textContent = 'Select an answer';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('resultStrip').className = 'result-strip';
+  document.getElementById('explBox').className = 'expl-box';
+}
+
+function pickOpt(i){
+  if(submitted) return;
+  chosen = i;
+  document.querySelectorAll('.opt').forEach((el,idx) => {
+    el.className = 'opt' + (idx === i ? ' chosen' : '');
+  });
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnSubmit').textContent = 'Submit Answer';
+}
+
+function submitAnswer(){
+  if(submitted || chosen < 0) return;
+  submitted = true;
+  const q = QS[qi];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(o => o.classList.add('frozen'));
+  
+  const strip = document.getElementById('resultStrip');
+  if(chosen === q.a){
+    opts[chosen].className = 'opt frozen hit-correct';
+    correct++;
+    strip.className = 'result-strip show ok';
+    document.getElementById('rsIcon').textContent = '✅';
+    document.getElementById('rsText').textContent = 'Correct!';
+  } else {
+    opts[chosen].className = 'opt frozen hit-wrong';
+    opts[q.a].className = 'opt frozen reveal-correct';
+    wrong++;
+    strip.className = 'result-strip show no';
+    document.getElementById('rsIcon').textContent = '❌';
+    document.getElementById('rsText').innerHTML = `Wrong. The correct answer is <strong>${['A','B','C','D'][q.a]}</strong>.`;
+  }
+  
+  document.getElementById('explBody').innerHTML = q.e;
+  document.getElementById('explBox').classList.add('show');
+  
+  const btnS = document.getElementById('btnSubmit');
+  btnS.disabled = true;
+  btnS.textContent = 'Answered';
+  
+  const btnN = document.getElementById('btnNext');
+  btnN.style.display = 'block';
+  btnN.textContent = qi === QS.length - 1 ? '📊 View Final Results' : 'Next Question →';
+  
+  document.getElementById('scC').textContent = correct;
+  document.getElementById('scW').textContent = wrong;
+}
+
+function nextQ(){
+  qi++;
+  if(qi >= QS.length){ showResults(); return; }
+  renderQ();
+}
+
+function showResults(){
+  showScr('results');
+  const total = QS.length;
+  const pct = Math.round((correct/total)*100);
+  const col = pct >= 75 ? '#18d9a0' : pct >= 50 ? '#fbbf24' : '#ff4f72';
+  
+  document.getElementById('resRing').style.borderColor = col;
+  document.getElementById('resPct').textContent = pct + '%';
+  document.getElementById('resPct').style.color = col;
+  
+  let g = "Keep Learning!"; let m = "You have the concepts, just need a bit more practice.";
+  if(pct >= 80) { g = "Exam Ready! 🏆"; m = "You have an excellent grasp of the core logic."; }
+  else if(pct >= 60) { g = "Good Job! 👍"; m = "You know the basics. Trust your intuition tomorrow."; }
+  
+  document.getElementById('resGrade').textContent = g;
+  document.getElementById('resMsg').textContent = m;
+  document.getElementById('rC').textContent = correct;
+  document.getElementById('rW').textContent = wrong;
+}
+</script>
+</body>
+</html>
